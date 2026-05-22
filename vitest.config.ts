@@ -1,6 +1,18 @@
-import { defineVitestConfig } from '@nuxt/test-utils/config'
+import { defineConfig } from 'vitest/config'
+import vue from '@vitejs/plugin-vue'
+import { fileURLToPath } from 'url'
+import { resolve, dirname } from 'path'
 
-export default defineVitestConfig({
+const __dirname = dirname(fileURLToPath(import.meta.url))
+
+export default defineConfig({
+  plugins: [vue()],
+  resolve: {
+    alias: {
+      '@': resolve(__dirname, './'),
+      '~': resolve(__dirname, './'),
+    },
+  },
   test: {
     environment: 'happy-dom',
     globals: true,
