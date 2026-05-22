@@ -37,7 +37,15 @@ module.exports = {
     'no-console': ['warn', { allow: ['error', 'warn'] }],
     'no-debugger': 'error',
   },
-  ignorePatterns: ['dist', '.nuxt', 'node_modules', '*.config.*'],
+  ignorePatterns: [
+    'dist',
+    '.nuxt',
+    'node_modules',
+    '*.config.*',
+    'coverage',
+    'playwright-report',
+    'test-results',
+  ],
   overrides: [
     {
       files: ['pages/**/*.vue', 'layouts/**/*.vue'],
